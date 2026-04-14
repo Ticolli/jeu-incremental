@@ -98,11 +98,27 @@ export enum MissionStatus {
   FAILED = "FAILED",
 }
 
+// ─── SKILLS ─────────────────────────────────────────────────────────────────
+export enum SkillType {
+  PASSIVE = "PASSIVE",
+  ACTIVE = "ACTIVE",
+  TRIGGERED = "TRIGGERED",
+  AURA = "AURA",
+}
+
+export enum SkillTarget {
+  SELF = "SELF",
+  ALLY = "ALLY",
+  ALL_ALLIES = "ALL_ALLIES",
+  ENEMY = "ENEMY",
+  ALL_ENEMIES = "ALL_ENEMIES",
+}
+
+
 // ─── ELEMENTS (combat system) ─────────────────────────────────────────────────
 export enum DamageType {
   PHYSICAL = "PHYSICAL",
   MAGICAL = "MAGICAL",
-  HOLY = "HOLY",
 }
 
 export enum ElementType {

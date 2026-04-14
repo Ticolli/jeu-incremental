@@ -20,6 +20,8 @@ import {
   GachaPoolType,
   ThreatType,
   ThreatLevel,
+  SkillType,
+  SkillTarget,
 } from "./enums"
 
 // ─── ADVENTURER STATS ────────────────────────────────────────────────────────
@@ -82,6 +84,7 @@ export interface IUnit {
   type: UnitType
   factionType: FactionType
   rarity: UnitRarity
+  skills: ISkill[]
   status: UnitStatus
   level: number
   experience: number
@@ -261,6 +264,26 @@ export interface IDungeonTemplate {
   // TODO: BattleViewer - Enable when battle viewer is implemented
   // battleTheme?: string
   // backgroundAsset?: string
+}
+
+// ─── SKILLS (for future implementation) ─────────────────────────────────────────────
+export interface ISkill {
+  id: string
+  name: string
+  type: SkillType
+  target: SkillTarget
+  description: string
+  // Condition de déclenchement pour TRIGGERED
+  triggerCondition?: string
+  // Effets
+  damageMultiplier?: number
+  healAmount?: number
+  statBonus?: Partial<IAdventurerStats> | Partial<IMilitaryStats> | Partial<ICitizenStats>
+  productionBonus?: number
+  duration?: number           // nombre de tours pour les effets temporaires
+  cooldown?: number           // tours avant de pouvoir réutiliser
+  // Rareté minimale pour avoir cette compétence
+  minRarity: UnitRarity
 }
 
 // ─── COMBAT (structures for future BattleViewer) ──────────────────────────────
