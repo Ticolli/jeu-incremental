@@ -19,20 +19,20 @@ export enum FactionType {
   MILITARY = "MILITARY",
 }
 
-// ─── RESSOURCES ──────────────────────────────────────────────────────────────
+// ─── RESOURCES ───────────────────────────────────────────────────────────────
 export enum ResourceType {
-  // Ressources de base
+  // Base resources
   GOLD = "GOLD",
   FOOD = "FOOD",
   WOOD = "WOOD",
   STONE = "STONE",
   METAL = "METAL",
   POPULATION = "POPULATION",
-  // Ressources d'énergie par faction
+  // Faction energy resources
   MANDATE = "MANDATE",
   QUEST_SCROLL = "QUEST_SCROLL",
   WAR_ORDER = "WAR_ORDER",
-  // Ressources rares
+  // Rare resources
   MAGIC_GEM = "MAGIC_GEM",
   GLORY = "GLORY",
   KNOWLEDGE = "KNOWLEDGE",
@@ -40,7 +40,7 @@ export enum ResourceType {
   POTION = "POTION",
 }
 
-// ─── UNITÉS ──────────────────────────────────────────────────────────────────
+// ─── UNITS ───────────────────────────────────────────────────────────────────
 export enum UnitRarity {
   F = "F",
   E = "E",
@@ -61,20 +61,20 @@ export enum UnitStatus {
 }
 
 export enum UnitType {
-  // Aventuriers
+  // Adventurers
   WARRIOR = "WARRIOR",
   MAGE = "MAGE",
   ROGUE = "ROGUE",
   TANK = "TANK",
   PRIEST = "PRIEST",
   ARCHER = "ARCHER",
-  // Militaires
+  // Military
   KNIGHT_ORDER = "KNIGHT_ORDER",
   MAGE_ORDER = "MAGE_ORDER",
   COMBAT_PRIEST = "COMBAT_PRIEST",
   ARCHER_UNIT = "ARCHER_UNIT",
   COMMANDER = "COMMANDER",
-  // Citoyens
+  // Citizens
   LEADER = "LEADER",
   FARMER = "FARMER",
   BLACKSMITH = "BLACKSMITH",
@@ -98,7 +98,7 @@ export enum MissionStatus {
   FAILED = "FAILED",
 }
 
-// ─── ÉLÉMENTS (système de combat) ────────────────────────────────────────────
+// ─── ELEMENTS (combat system) ─────────────────────────────────────────────────
 export enum ElementType {
   PHYSICAL = "PHYSICAL",
   MAGICAL = "MAGICAL",
@@ -107,7 +107,7 @@ export enum ElementType {
   NATURE = "NATURE",
 }
 
-// ─── PORTÉE MILITAIRE ────────────────────────────────────────────────────────
+// ─── MILITARY RANGE ───────────────────────────────────────────────────────────
 export enum AttackRange {
   MELEE = "MELEE",
   RANGED = "RANGED",
@@ -121,25 +121,27 @@ export enum GachaPoolType {
   MILITARY = "MILITARY",
 }
 
-// ─── BÂTIMENTS ───────────────────────────────────────────────────────────────
+// ─── BUILDINGS ───────────────────────────────────────────────────────────────
 export enum BuildingType {
-  // Faction Citoyens
+  // Citizens faction
   FARM = "FARM",
   FORGE = "FORGE",
   MARKET = "MARKET",
   THEATER = "THEATER",
-  // Faction Aventuriers
+  TAVERN = "TAVERN",
+  APOTHECARY = "APOTHECARY",
+  // Adventurers faction
   ADVENTURERS_GUILD = "ADVENTURERS_GUILD",
-  // Faction Militaires
+  // Military faction
   BARRACKS = "BARRACKS",
   ARCHERY_RANGE = "ARCHERY_RANGE",
   ARMORY = "ARMORY",
-  // Généraux
+  // General
   TOWN_HALL = "TOWN_HALL",
   CASTLE = "CASTLE",
 }
 
-// ─── MENACES ─────────────────────────────────────────────────────────────────
+// ─── THREATS ─────────────────────────────────────────────────────────────────
 export enum ThreatType {
   WAR = "WAR",
   MONSTER_WAVE = "MONSTER_WAVE",
@@ -153,7 +155,7 @@ export enum ThreatLevel {
   HIGH = 3,
 }
 
-// ─── ÉVÉNEMENTS ──────────────────────────────────────────────────────────────
+// ─── GAME EVENTS ─────────────────────────────────────────────────────────────
 export enum GameEventType {
   NATURAL_DISASTER = "NATURAL_DISASTER",
   FIRE = "FIRE",
@@ -163,8 +165,8 @@ export enum GameEventType {
   WANDERING_HERO = "WANDERING_HERO",
 }
 
-// ─── COMBAT (pour le BattleViewer futur) ─────────────────────────────────────
-// TODO: BattleViewer - Ces enums seront utilisés dans BattleService.ts
+// ─── COMBAT (for future BattleViewer) ────────────────────────────────────────
+// TODO: BattleViewer - These enums will be used in BattleService.ts
 export enum BattleActionType {
   ATTACK = "ATTACK",
   DEFEND = "DEFEND",
@@ -178,22 +180,22 @@ export enum BattleOutcome {
   RETREAT = "RETREAT",
 }
 
-// ─── POSITION MILITAIRE (pour l'Army Manager futur) ──────────────────────────
-// TODO: ArmyManager - Utilisé dans les composants Military
+// ─── MILITARY POSITION (for future Army Manager) ──────────────────────────────
+// TODO: ArmyManager - Used in Military components
 export enum BattlePosition {
   FRONT_LINE = "FRONT_LINE",
   BACK_LINE = "BACK_LINE",
   SUPPORT = "SUPPORT",
 }
 
-// ─── MINI-JEU CITOYENS (pour le futur) ───────────────────────────────────────
-// TODO: CitizenMiniGame - Utilisé dans les composants Citizens
+// ─── CITIZEN MINI-GAME (for the future) ───────────────────────────────────────
+// TODO: CitizenMiniGame - Used in Citizens components
 export enum CitizenActivityType {
   FORGING = "FORGING",
   HARVESTING = "HARVESTING",
   TRADING = "TRADING",
   PERFORMING = "PERFORMING",
-  BREWING = "BREWING",        // Tavernier
-  HEALING = "HEALING",        // Apothicaire
+  BREWING = "BREWING",        // Innkeeper
+  HEALING = "HEALING",        // Apothecary
   LEADING = "LEADING",        // Leader
 }

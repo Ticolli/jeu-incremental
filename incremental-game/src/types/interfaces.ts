@@ -15,13 +15,13 @@ import {
   BattleOutcome,
   BattlePosition,
   CitizenActivityType,
-  AttackRange,        
-  GachaPoolType,    
+  AttackRange,
+  GachaPoolType,
   ThreatType,
   ThreatLevel,
 } from "./enums"
 
-// ─── STATS ───────────────────────────────────────────────────────────────────
+// ─── ADVENTURER STATS ────────────────────────────────────────────────────────
 export interface IAdventurerStats {
   health: number
   maxHealth: number
@@ -30,12 +30,11 @@ export interface IAdventurerStats {
   agility: number
   luck: number
   elementType: ElementType
-  teamwork: number          // bonus en groupe, malus si solo
-  soloBonusRate: number     // % de bonus stats si envoyé seul
-  affinity: number          // augmente avec le temps en groupe
+  teamwork: number          // group bonus, penalty if solo
+  soloBonusRate: number     // % stat bonus if sent alone
 }
 
-// ─── STATS MILITAIRES ────────────────────────────────────────────────────────
+// ─── MILITARY STATS ──────────────────────────────────────────────────────────
 export interface IMilitaryStats {
   health: number
   maxHealth: number
@@ -44,18 +43,18 @@ export interface IMilitaryStats {
   armor: number
   range: AttackRange
   mobility: number
-  discipline: number        // augmente avec l'expérience au combat
+  discipline: number        // increases with combat experience
 }
 
-// ─── STATS CITOYENS ──────────────────────────────────────────────────────────
+// ─── CITIZEN STATS ───────────────────────────────────────────────────────────
 export interface ICitizenStats {
   productionSpeed: number
   organization: number
   quality: number
-  experience: number        // augmente avec le temps en activité
+  experience: number        // increases with time in activity
 }
 
-// ─── STATS ENNEMIS ───────────────────────────────────────
+// ─── ENEMY STATS ─────────────────────────────────────────────────────────────
 export interface IEnemyStats {
   health: number
   maxHealth: number
@@ -64,7 +63,7 @@ export interface IEnemyStats {
   elementType: ElementType
 }
 
-// ─── RESSOURCES ──────────────────────────────────────────────────────────────
+// ─── RESOURCE ────────────────────────────────────────────────────────────────
 export interface IResource {
   type: ResourceType
   amount: number
@@ -72,7 +71,7 @@ export interface IResource {
   regenRate: number
 }
 
-// ─── UNITÉS ──────────────────────────────────────────────────────────────────
+// ─── UNIT ────────────────────────────────────────────────────────────────────
 export interface IUnit {
   id: string
   name: string
@@ -87,26 +86,26 @@ export interface IUnit {
   currentMissionId?: string
 }
 
-// ─── GROUPE D'AVENTURIERS ────────────────────────────────────────────────────
+// ─── ADVENTURER GROUP ────────────────────────────────────────────────────────
 export interface IAdventurerGroup {
   id: string
   name: string
-  unitIds: string[]         // max 6 aventuriers
-  affinityBonus: number     // bonus calculé selon l'affinité des membres
+  unitIds: string[]
+  affinity: number          // 0 to 100, belongs to the group
+  affinityBonus: number     // bonus calculated from affinity
   missionsCompleted: number
 }
 
-// ─── LEADER (unité unique créée par le joueur) ────────────────────────────────
+// ─── LEADER (unique unit created by the player) ───────────────────────────────
 export interface ILeader {
   id: string
-  name: string              // nom choisi par le joueur
-  title: string             // évolue avec le tier du settlement
+  name: string              // name chosen by the player
+  title: string             // evolves with settlement tier
   stats: ICitizenStats
   level: number
 }
 
-
-// ─── BÂTIMENTS ───────────────────────────────────────────────────────────────
+// ─── BUILDING ────────────────────────────────────────────────────────────────
 export interface IBuilding {
   id: string
   type: BuildingType
@@ -116,18 +115,18 @@ export interface IBuilding {
   unlockedAtTier: SettlementTier
   unitCount: number
   maxUnitCount: number
-  productionRate: number    // ressources générées par seconde
+  productionRate: number    // resources generated per second
   productionType: ResourceType
   upgradeCost: IResourceCost[]
 }
 
-// ─── COÛT EN RESSOURCES ──────────────────────────────────────────────────────
+// ─── RESOURCE COST ───────────────────────────────────────────────────────────
 export interface IResourceCost {
   type: ResourceType
   amount: number
 }
 
-// ─── MISSIONS ────────────────────────────────────────────────────────────────
+// ─── MISSION ─────────────────────────────────────────────────────────────────
 export interface IMission {
   id: string
   name: string
@@ -135,15 +134,15 @@ export interface IMission {
   status: MissionStatus
   factionType: FactionType
   requiredTier: SettlementTier
-  energyCost: number          // coût en Mandate/QuestScroll/WarOrder
-  duration: number            // durée en secondes
-  startedAt?: number          // timestamp de début
+  energyCost: number          // cost in Mandate/QuestScroll/WarOrder
+  duration: number            // duration in seconds
+  startedAt?: number          // start timestamp
   assignedUnitIds: string[]
   rewards: IResourceCost[]
-  expiresAt: number | null          // timestamp expiration, null = pas de timer
-  isObligatory: boolean             // mission obligatoire suite à une menace
-  threatType?: ThreatType           // menace liée si mission obligatoire
-  // TODO: BattleViewer - Activer quand le combat viewer sera implémenté
+  expiresAt: number | null          // expiration timestamp, null = no timer
+  isObligatory: boolean             // obligatory mission following a threat
+  threatType?: ThreatType           // linked threat if obligatory mission
+  // TODO: BattleViewer - Enable when battle viewer is implemented
   dungeonTemplateId?: string
 }
 
@@ -157,7 +156,7 @@ export interface IFaction {
   buildingIds: string[]
   energyResource: IResource
   talentTreeId: string
-  gachaPool: IGachaPool     // ← nouveau
+  gachaPool: IGachaPool
 }
 
 // ─── TALENT TREE ─────────────────────────────────────────────────────────────
@@ -167,14 +166,14 @@ export interface ITalentNode {
   description: string
   cost: IResourceCost[]
   isUnlocked: boolean
-  requiredNodeIds: string[]   // noeuds à débloquer avant celui-ci
+  requiredNodeIds: string[]   // nodes to unlock before this one
   effect: ITalentEffect
 }
 
 export interface ITalentEffect {
-  statBonus?: Partial<IAdventurerStats> | Partial<IMilitaryStats> | Partial<ICitizenStats>  
-  productionBonus?: number    // % de bonus de production
-  energyRegenBonus?: number   // % de bonus de régén d'énergie
+  statBonus?: Partial<IAdventurerStats> | Partial<IMilitaryStats> | Partial<ICitizenStats>
+  productionBonus?: number    // % production bonus
+  energyRegenBonus?: number   // % energy regen bonus
 }
 
 export interface ITalentTree {
@@ -188,16 +187,16 @@ export interface IGachaPool {
   type: GachaPoolType
   invocationCost: IResourceCost[]
   pityCounter: number
-  pityThreshold: number     // nombre d'invocations avant garantie
-  rates: Record<UnitRarity, number>  // taux de drop par rareté
+  pityThreshold: number     // number of invocations before guaranteed rare
+  rates: Record<UnitRarity, number>  // drop rates per rarity
 }
 
-// ─── MENACES ─────────────────────────────────────────────────────────────────
+// ─── THREATS ─────────────────────────────────────────────────────────────────
 export interface IThreatDebuff {
   description: string
-  productionMultiplier?: number   // ex: 0.8 = -20%
-  priceMultiplier?: number        // ex: 1.15 = +15%
-  statMultiplier?: number         // ex: 0.9 = -10%
+  productionMultiplier?: number   // e.g. 0.8 = -20%
+  priceMultiplier?: number        // e.g. 1.15 = +15%
+  statMultiplier?: number         // e.g. 0.9 = -10%
 }
 
 export interface IActiveThreat {
@@ -219,33 +218,33 @@ export interface ISettlement {
   resources: Record<ResourceType, IResource>
   population: number
   maxPopulation: number
-  activeThreats: IActiveThreat[]   // max 2, géré par la logique
+  activeThreats: IActiveThreat[]   // max 2, managed by logic
   missionSkipCounter: Record<FactionType, number>
   maxSimultaneousThreats: number
 }
 
-// ─── EVENTS ──────────────────────────────────────────────────────────────────
+// ─── GAME EVENT ──────────────────────────────────────────────────────────────
 export interface IGameEvent {
   id: string
   type: GameEventType
   name: string
   description: string
-  minTier: SettlementTier     // tier minimum pour que l'event se déclenche
-  probability: number         // 0 à 1
-  cooldown: number            // secondes avant que l'event puisse se redéclencher
+  minTier: SettlementTier     // minimum tier to trigger the event
+  probability: number         // 0 to 1
+  cooldown: number            // seconds before event can trigger again
   lastTriggeredAt?: number
   penalties: IResourceCost[]
   duration: number
 }
 
-// ─── TEMPLATES (données fixes des donjons et ennemis) ────────────────────────
+// ─── TEMPLATES (fixed dungeon and enemy data) ─────────────────────────────────
 export interface IEnemyTemplate {
   id: string
   name: string
   elementType: ElementType
   weaknesses: ElementType[]
   resistances: ElementType[]
-  baseStats: IEnemyStats           // stats au niveau 1, scalées ensuite
+  baseStats: IEnemyStats           // stats at level 1, scaled afterwards
 }
 
 export interface IDungeonTemplate {
@@ -255,13 +254,13 @@ export interface IDungeonTemplate {
   requiredTier: SettlementTier
   enemyTemplateIds: string[]
   possibleRewards: IResourceCost[]
-  // TODO: BattleViewer - Activer quand le combat viewer sera implémenté
+  // TODO: BattleViewer - Enable when battle viewer is implemented
   // battleTheme?: string
   // backgroundAsset?: string
 }
 
-// ─── COMBAT (structures pour le futur BattleViewer) ──────────────────────────
-// TODO: BattleViewer - Ces interfaces seront utilisées dans BattleService.ts
+// ─── COMBAT (structures for future BattleViewer) ──────────────────────────────
+// TODO: BattleViewer - These interfaces will be used in BattleService.ts
 export interface IBattleAction {
   type: BattleActionType
   actorId: string
@@ -279,21 +278,21 @@ export interface IBattleLog {
 export interface IBattleResult {
   outcome: BattleOutcome
   logs: IBattleLog[]
-  casualties: string[]        // ids des unités mortes
+  casualties: string[]        // ids of dead units
   rewards: IResourceCost[]
-  // Feedback pédagogique pour le joueur
+  // Pedagogical feedback for the player
   analysis: {
     averageDamageDealt: number
     averageDamageTaken: number
     totalTurns: number
-    suggestion: string        // "Tes dégâts étaient insuffisants..."
+    suggestion: string        // "Your damage output was insufficient..."
   }
 }
 
-// ─── MINI-JEU CITOYENS (structure pour le futur) ─────────────────────────────
-// TODO: CitizenMiniGame - Ces interfaces seront utilisées dans components/citizens
+// ─── CITIZEN MINI-GAME (structure for the future) ────────────────────────────
+// TODO: CitizenMiniGame - These interfaces will be used in components/citizens
 export interface ICitizenActivity {
   type: CitizenActivityType
-  rhythmPattern: number[]     // timing des inputs attendus en ms
-  bonusMultiplier: number     // multiplicateur de production si réussi
+  rhythmPattern: number[]     // expected input timings in ms
+  bonusMultiplier: number     // production multiplier if successful
 }

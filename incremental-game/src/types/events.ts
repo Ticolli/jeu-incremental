@@ -1,31 +1,30 @@
 // types/events.ts
 //
 // ═══════════════════════════════════════════════════════════════════════════
-// PATTERN OBSERVER — Rôle de ce fichier
+// OBSERVER PATTERN — Purpose of this file
 // ═══════════════════════════════════════════════════════════════════════════
 //
-// Ce fichier définit les MESSAGES qui circulent entre les parties du jeu.
-// C'est le "contrat" de communication du pattern Observer :
+// This file defines the MESSAGES that circulate between game parts.
+// This is the communication contract of the Observer pattern :
 //
-//   OBSERVABLE  →  émet un GameEvent typé  →  EventBus  →  notifie les OBSERVERS
+//   OBSERVABLE  →  emits a typed GameEvent  →  EventBus  →  notifies OBSERVERS
 //
-// Sans ce pattern, le code ressemblerait à ça (couplage fort) :
+// Without this pattern, code would look like this (tight coupling) :
 //
 //   missionService.complete() {
-//     gameStore.addResources(rewards)       // MissionService connaît GameStore
-//     uiComponent.showNotification(...)     // MissionService connaît l'UI
-//     gameLoop.checkTierUp()                // MissionService connaît GameLoop
+//     gameStore.addResources(rewards)       // MissionService knows GameStore
+//     uiComponent.showNotification(...)     // MissionService knows UIComponent
+//     gameLoop.checkTierUp()                // MissionService knows GameLoop
 //   }
 //
-// Avec le pattern Observer (couplage faible) :
+// With the Observer pattern (loose coupling) :
 //
 //   missionService.complete() {
-//     eventBus.emit("MISSION_COMPLETED", { rewards })  // c'est tout
-//     // MissionService ne sait pas qui écoute, ni combien, ni ce qu'ils font
+//     eventBus.emit("MISSION_COMPLETED", { rewards })  // that's it
+//     // MissionService doesn't know who listens, how many, or what they do
 //   }
 // ═══════════════════════════════════════════════════════════════════════════
 
-// types/events.ts
 import type { IResourceCost, IBattleResult } from "./interfaces"
 import type {
   ResourceType,
@@ -35,7 +34,7 @@ import type {
   SettlementTier,
 } from "./enums"
 
-// ─── ÉVÉNEMENTS RESSOURCES ───────────────────────────────────────────────────
+// ─── RESOURCE EVENTS ─────────────────────────────────────────────────────────
 // OBSERVABLE  : ProductionService, MissionService, BuildingService
 // OBSERVERS   : GameStore, UIComponent, GameLoop
 export type ResourceUpdatedEvent = {
@@ -48,7 +47,7 @@ export type ResourceDepletedEvent = {
   payload: { type: ResourceType }
 }
 
-// ─── ÉVÉNEMENTS SETTLEMENT ───────────────────────────────────────────────────
+// ─── SETTLEMENT EVENTS ───────────────────────────────────────────────────────
 // OBSERVABLE  : GameLoop
 // OBSERVERS   : BuildingService, FactionService, UIComponent, EventService
 export type SettlementTierUpEvent = {
@@ -66,7 +65,7 @@ export type BuildingUpgradedEvent = {
   payload: { buildingId: string; newLevel: number }
 }
 
-// ─── ÉVÉNEMENTS MISSIONS ─────────────────────────────────────────────────────
+// ─── MISSION EVENTS ──────────────────────────────────────────────────────────
 // OBSERVABLE  : MissionService
 // OBSERVERS   : GameStore, UIComponent, GameLoop, UnitService, EnergyService
 export type MissionStartedEvent = {
@@ -84,7 +83,7 @@ export type MissionFailedEvent = {
   payload: { missionId: string; casualties: string[] }
 }
 
-// ─── ÉVÉNEMENTS UNITÉS ───────────────────────────────────────────────────────
+// ─── UNIT EVENTS ─────────────────────────────────────────────────────────────
 // OBSERVABLE  : FactionService, MissionService
 // OBSERVERS   : GameStore, BuildingService, UIComponent
 export type UnitRecruitedEvent = {
@@ -102,7 +101,32 @@ export type UnitLeveledUpEvent = {
   payload: { unitId: string; newLevel: number }
 }
 
-// ─── ÉVÉNEMENTS TALENT TREE ──────────────────────────────────────────────────
+// ─── ADVENTURER GROUP EVENTS ──────────────────────────────────────────────────
+// OBSERVABLE  : MissionService, FactionService (when player modifies a group)
+// OBSERVERS   : AffinityService → recalculates group affinity
+//               GameStore → updates IAdventurerGroup
+//               UIComponent → refreshes group display
+// TODO: AffinityService - Implement the service that listens to this event
+export type GroupMemberChangedEvent = {
+  name: "GROUP_MEMBER_CHANGED"
+  payload: {
+    groupId: string
+    unitId: string
+    isLeaving: boolean      // true = leaving, false = joining
+  }
+}
+
+export type GroupAffinityUpdatedEvent = {
+  name: "GROUP_AFFINITY_UPDATED"
+  payload: {
+    groupId: string
+    previousAffinity: number
+    newAffinity: number
+    affinityBonus: number   // recalculated bonus
+  }
+}
+
+// ─── TALENT TREE EVENTS ───────────────────────────────────────────────────────
 // OBSERVABLE  : TalentService
 // OBSERVERS   : GameStore, ProductionService, UnitService, UIComponent
 export type TalentUnlockedEvent = {
@@ -110,7 +134,7 @@ export type TalentUnlockedEvent = {
   payload: { nodeId: string; factionType: FactionType }
 }
 
-// ─── ÉVÉNEMENTS DU MONDE ─────────────────────────────────────────────────────
+// ─── WORLD EVENTS ────────────────────────────────────────────────────────────
 // OBSERVABLE  : GameLoop
 // OBSERVERS   : UIComponent, ProductionService, MissionService, GameStore
 export type WorldEventTriggeredEvent = {
@@ -123,8 +147,8 @@ export type WorldEventResolvedEvent = {
   payload: { eventId: string; penalties: IResourceCost[] }
 }
 
-// ─── ÉVÉNEMENTS COMBAT ───────────────────────────────────────────────────────
-// TODO: BattleViewer - Ces événements seront émis par BattleService.ts
+// ─── BATTLE EVENTS ───────────────────────────────────────────────────────────
+// TODO: BattleViewer - These events will be emitted by BattleService.ts
 // OBSERVABLE  : BattleService
 // OBSERVERS   : UIComponent, GameStore, BattleLog, MissionService, UnitService
 export type BattleStartedEvent = {
@@ -143,9 +167,9 @@ export type BattleEndedEvent = {
 }
 
 // ─── UNION TYPE ───────────────────────────────────────────────────────────────
-// Liste complète de tous les événements possibles.
-// L'EventBus n'accepte que ces événements — toute faute de frappe
-// sera une erreur TypeScript immédiate.
+// Complete list of all possible events.
+// The EventBus only accepts these events — any typo will be
+// an immediate TypeScript error.
 export type AllGameEvents =
   | ResourceUpdatedEvent
   | ResourceDepletedEvent
@@ -158,6 +182,8 @@ export type AllGameEvents =
   | UnitRecruitedEvent
   | UnitDiedEvent
   | UnitLeveledUpEvent
+  | GroupMemberChangedEvent
+  | GroupAffinityUpdatedEvent
   | TalentUnlockedEvent
   | WorldEventTriggeredEvent
   | WorldEventResolvedEvent
@@ -165,6 +191,6 @@ export type AllGameEvents =
   | BattleTurnResolvedEvent
   | BattleEndedEvent
 
-// Extrait automatiquement le payload d'un événement par son nom
-// Exemple : EventPayload<"MISSION_COMPLETED"> = { missionId, rewards }
+// Utility type — automatically extracts the payload of an event by its name
+// Example : EventPayload<"MISSION_COMPLETED"> = { missionId, rewards }
 export type EventPayload<T extends AllGameEvents["name"]> = Extract<AllGameEvents, { name: T }>["payload"]

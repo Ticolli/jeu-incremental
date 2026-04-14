@@ -1,17 +1,19 @@
 import { UnitType, UnitRarity } from '../types/enums'
-import { IAdventurerStats, IMilitaryStats, ICitizenStats, IEnemyStats } from '../types/interfaces'
+import { IAdventurerStats, IMilitaryStats, ICitizenStats, IEnemyStats, IAdventurerGroup } from '../types/interfaces'
 
+// ─── Tier Cost ────────────────────────────────────────────────────────────────────
 export function calculateTierCost(tier: number): number {
-  // Coût de base pour le tier 1
+  // Base cost for tier 1
   const baseCost = 100
-  // Coût multiplicateur pour les tiers suivants
+  // Multiplier for subsequent tiers
   const multiplier = 2
-  // Calcul du coût pour le tier spécifié
-  return baseCost * Math.pow(multiplier+1, tier - 1)
+  // Calculate cost for the specified tier
+  return baseCost * Math.pow(multiplier + 1, tier - 1)
 }
 
+// ─── Unit Stats ────────────────────────────────────────────────────────────────────
 export function calculateUnitStats(level: number, rarity: UnitRarity, typeUnit: UnitType): IAdventurerStats | IMilitaryStats | ICitizenStats | IEnemyStats {
-  // Coefficients de base pour les stats en fonction de la rareté
+  // Base coefficients for stats based on rarity
   const rarityCoefficients: { [key: string]: number } = {
     F: 0.5,
     E: 0.75,
@@ -24,7 +26,8 @@ export function calculateUnitStats(level: number, rarity: UnitRarity, typeUnit: 
     SSS: 4,
   } as const
 
-    // Coefficients de base pour les stats en fonction du type d'unité pour l'instant tout est à 1 c'est pour anticiper pour plus tard pour ajuster selon les besoin si jamais je manque d'équilibrage
+  // Base coefficients per unit type - all set to 1 for now
+  // Adjust later for balancing purposes
   const typeCoefficients: { [key in UnitType]: number } = {
     WARRIOR: 1,
     MAGE: 1,
@@ -45,57 +48,90 @@ export function calculateUnitStats(level: number, rarity: UnitRarity, typeUnit: 
     APOTHECARY: 1,
   }
 
-const rarityCoefficient = rarityCoefficients[rarity]
-const typeCoefficient = typeCoefficients[typeUnit]
-// Stat de base calculée à partir du niveau, de la rareté et du type d'unité
-const baseStat = level * rarityCoefficient * typeCoefficient
-// Calcul des stats de base en fonction du niveau, de la rareté et du type d'unité
-// Détermine la faction selon le type d'unité
-const adventurerTypes = [UnitType.WARRIOR, UnitType.MAGE, UnitType.ROGUE, UnitType.TANK, UnitType.PRIEST]
-const militaryTypes = [UnitType.KNIGHT_ORDER, UnitType.MAGE_ORDER, UnitType.COMBAT_PRIEST, UnitType.ARCHER_UNIT]
-const citizenTypes = [UnitType.FARMER, UnitType.BLACKSMITH, UnitType.ARTIST, UnitType.INNKEEPER, UnitType.APOTHECARY]
-const enemyTypes: UnitType[] = [] // à définir selon les besoins du jeu
+  const rarityCoefficient = rarityCoefficients[rarity]
+  const typeCoefficient = typeCoefficients[typeUnit]
+  // Base stat calculated from level, rarity and unit type
+  const baseStat = level * rarityCoefficient * typeCoefficient
 
-if (adventurerTypes.includes(typeUnit)) {
-  return {
-    
-    maxHealth: baseStat * 10,
-    attack: baseStat * 2,
-    magic: baseStat * 2,
-    agility: baseStat,
-    luck: baseStat,
-    teamwork: baseStat,
-    soloBonusRate: baseStat * 0.1,
-  } as IAdventurerStats
-}
-else if (militaryTypes.includes(typeUnit)) {
-  return {
-    maxHealth: baseStat * 12,
-    attackPower: baseStat * 3,
-    defense: baseStat * 2,
-    mobility: baseStat* 1.2,
-    discipline: baseStat * 1.5,
-    armor: baseStat * 1.5,
-  } as unknown as    IMilitaryStats
-}
-else if (citizenTypes.includes(typeUnit)) {
-  return {
-    productionSpeed: baseStat * 1.5,
-    organization: baseStat * 1.2,
-    quality: baseStat,
-    experience: baseStat * 0.8,
-  } as ICitizenStats
-}
-else if (enemyTypes.includes(typeUnit)) {
-  return {
-    maxHealth: baseStat * 10,
-    attackPower: baseStat * 2,
-    defense: baseStat * 2,
-  } as IEnemyStats
-}
-else {
-    // Cas par défaut - ne devrait jamais arriver
-    throw new Error(`Type d'unité inconnu : ${typeUnit}`)
+  // Determine faction based on unit type
+  const adventurerTypes = [UnitType.WARRIOR, UnitType.MAGE, UnitType.ROGUE, UnitType.TANK, UnitType.PRIEST]
+  const militaryTypes = [UnitType.KNIGHT_ORDER, UnitType.MAGE_ORDER, UnitType.COMBAT_PRIEST, UnitType.ARCHER_UNIT]
+  const citizenTypes = [UnitType.FARMER, UnitType.BLACKSMITH, UnitType.ARTIST, UnitType.INNKEEPER, UnitType.APOTHECARY]
+  const enemyTypes: UnitType[] = [] // To be defined based on game needs
+
+  if (adventurerTypes.includes(typeUnit)) {
+    return {
+      maxHealth: baseStat * 10,
+      attack: baseStat * 2,
+      magic: baseStat * 2,
+      agility: baseStat,
+      luck: baseStat,
+      teamwork: baseStat,
+      soloBonusRate: baseStat * 0.1,
+    } as IAdventurerStats
+  }
+  else if (militaryTypes.includes(typeUnit)) {
+    return {
+      maxHealth: baseStat * 12,
+      attackPower: baseStat * 3,
+      defense: baseStat * 2,
+      mobility: baseStat * 1.2,
+      discipline: baseStat * 1.5,
+      armor: baseStat * 1.5,
+    } as unknown as IMilitaryStats
+  }
+  else if (citizenTypes.includes(typeUnit)) {
+    return {
+      productionSpeed: baseStat * 1.5,
+      organization: baseStat * 1.2,
+      quality: baseStat,
+      experience: baseStat * 0.8,
+    } as ICitizenStats
+  }
+  else if (enemyTypes.includes(typeUnit)) {
+    return {
+      maxHealth: baseStat * 10,
+      attackPower: baseStat * 2,
+      defense: baseStat * 2,
+    } as IEnemyStats
+  }
+  else {
+    // Should never happen
+    throw new Error(`Unknown unit type: ${typeUnit}`)
+  }
 }
 
+// ─── Group Affinity ────────────────────────────────────────────────────────────────────
+export function calculateGroupAffinity(group: IAdventurerGroup, unitStatsMap: Record<string, IAdventurerStats>): number {
+  let affinity = 0
+  let totalTeamwork = 0
+  // Affinity increases by 5% per completed mission
+  const scalingFactor = 1 + (group.missionsCompleted * 0.05)
+
+  // Calculate affinity based on group units teamwork average
+  for (const unitId of group.unitIds) {
+    const stats = unitStatsMap[unitId]
+    if (stats) {
+      totalTeamwork += stats.teamwork
+    }
+  }
+
+  // Average teamwork across all group members
+  affinity = totalTeamwork / group.unitIds.length
+  // Apply scaling factor
+  affinity *= scalingFactor
+  // Cap affinity at 100
+  return Math.min(affinity, 100)
+}
+
+export function calculateAffinityOnMemberChange(group: IAdventurerGroup, unitStatsMap: Record<string, IAdventurerStats>, unitId: string, isLeaving: boolean): number {
+  const updatedGroup = { ...group }
+  if (isLeaving) {
+    updatedGroup.unitIds = updatedGroup.unitIds.filter(id => id !== unitId)
+    updatedGroup.affinityBonus = 0 // reset bonus, will be recalculated in calculateGroupAffinity
+    updatedGroup.affinity = calculateGroupAffinity(updatedGroup, unitStatsMap) // recalculate affinity without the leaving member
+  } else {
+    updatedGroup.unitIds.push(unitId)
+  }
+  return calculateGroupAffinity(updatedGroup, unitStatsMap)
 }
