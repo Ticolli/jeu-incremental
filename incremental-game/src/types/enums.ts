@@ -21,6 +21,7 @@ export enum FactionType {
 
 // ─── RESSOURCES ──────────────────────────────────────────────────────────────
 export enum ResourceType {
+  // Ressources de base
   GOLD = "GOLD",
   FOOD = "FOOD",
   WOOD = "WOOD",
@@ -28,9 +29,15 @@ export enum ResourceType {
   METAL = "METAL",
   POPULATION = "POPULATION",
   // Ressources d'énergie par faction
-  MANDATE = "MANDATE",         // Citoyens
-  QUEST_SCROLL = "QUEST_SCROLL", // Aventuriers
-  WAR_ORDER = "WAR_ORDER",     // Militaires
+  MANDATE = "MANDATE",
+  QUEST_SCROLL = "QUEST_SCROLL",
+  WAR_ORDER = "WAR_ORDER",
+  // Ressources rares
+  MAGIC_GEM = "MAGIC_GEM",
+  GLORY = "GLORY",
+  KNOWLEDGE = "KNOWLEDGE",
+  INFLUENCE = "INFLUENCE",
+  POTION = "POTION",
 }
 
 // ─── UNITÉS ──────────────────────────────────────────────────────────────────
@@ -54,18 +61,26 @@ export enum UnitStatus {
 }
 
 export enum UnitType {
-  // Militaires
-  SWORDSMAN = "SWORDSMAN",
-  ARCHER = "ARCHER",
-  HEAVY_KNIGHT = "HEAVY_KNIGHT",
   // Aventuriers
-  SOLO_ADVENTURER = "SOLO_ADVENTURER",
-  ADVENTURER_GROUP = "ADVENTURER_GROUP",
+  WARRIOR = "WARRIOR",
+  MAGE = "MAGE",
+  ROGUE = "ROGUE",
+  TANK = "TANK",
+  PRIEST = "PRIEST",
+  ARCHER = "ARCHER",
+  // Militaires
+  KNIGHT_ORDER = "KNIGHT_ORDER",
+  MAGE_ORDER = "MAGE_ORDER",
+  COMBAT_PRIEST = "COMBAT_PRIEST",
+  ARCHER_UNIT = "ARCHER_UNIT",
+  COMMANDER = "COMMANDER",
   // Citoyens
+  LEADER = "LEADER",
   FARMER = "FARMER",
   BLACKSMITH = "BLACKSMITH",
-  MERCHANT = "MERCHANT",
-  THEATER_TROUPE = "THEATER_TROUPE",
+  ARTIST = "ARTIST",
+  INNKEEPER = "INNKEEPER",
+  APOTHECARY = "APOTHECARY",
 }
 
 // ─── MISSIONS ────────────────────────────────────────────────────────────────
@@ -92,6 +107,20 @@ export enum ElementType {
   NATURE = "NATURE",
 }
 
+// ─── PORTÉE MILITAIRE ────────────────────────────────────────────────────────
+export enum AttackRange {
+  MELEE = "MELEE",
+  RANGED = "RANGED",
+  MAGIC = "MAGIC",
+}
+
+// ─── GACHA ───────────────────────────────────────────────────────────────────
+export enum GachaPoolType {
+  CITIZENS = "CITIZENS",
+  ADVENTURERS = "ADVENTURERS",
+  MILITARY = "MILITARY",
+}
+
 // ─── BÂTIMENTS ───────────────────────────────────────────────────────────────
 export enum BuildingType {
   // Faction Citoyens
@@ -108,6 +137,20 @@ export enum BuildingType {
   // Généraux
   TOWN_HALL = "TOWN_HALL",
   CASTLE = "CASTLE",
+}
+
+// ─── MENACES ─────────────────────────────────────────────────────────────────
+export enum ThreatType {
+  WAR = "WAR",
+  MONSTER_WAVE = "MONSTER_WAVE",
+  FAMINE = "FAMINE",
+}
+
+export enum ThreatLevel {
+  NONE = 0,
+  LOW = 1,
+  MEDIUM = 2,
+  HIGH = 3,
 }
 
 // ─── ÉVÉNEMENTS ──────────────────────────────────────────────────────────────
@@ -150,4 +193,7 @@ export enum CitizenActivityType {
   HARVESTING = "HARVESTING",
   TRADING = "TRADING",
   PERFORMING = "PERFORMING",
+  BREWING = "BREWING",        // Tavernier
+  HEALING = "HEALING",        // Apothicaire
+  LEADING = "LEADING",        // Leader
 }
