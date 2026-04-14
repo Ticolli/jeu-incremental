@@ -60,9 +60,9 @@ export function calculateUnitStats(
   const baseStat = level * rarityCoefficient * typeCoefficient
 
   // Determine faction based on unit type
-  const adventurerTypes = [UnitType.WARRIOR, UnitType.MAGE, UnitType.ROGUE, UnitType.TANK, UnitType.PRIEST]
-  const militaryTypes = [UnitType.KNIGHT_ORDER, UnitType.MAGE_ORDER, UnitType.COMBAT_PRIEST, UnitType.ARCHER_UNIT]
-  const citizenTypes = [UnitType.FARMER, UnitType.BLACKSMITH, UnitType.ARTIST, UnitType.INNKEEPER, UnitType.APOTHECARY]
+  const adventurerTypes = [UnitType.WARRIOR,UnitType.ARCHER, UnitType.MAGE, UnitType.ROGUE, UnitType.TANK, UnitType.PRIEST]
+  const militaryTypes = [UnitType.KNIGHT_ORDER, UnitType.MAGE_ORDER, UnitType.COMBAT_PRIEST, UnitType.ARCHER_UNIT, UnitType.COMMANDER]
+  const citizenTypes = [UnitType.LEADER,UnitType.FARMER, UnitType.BLACKSMITH, UnitType.ARTIST, UnitType.INNKEEPER, UnitType.APOTHECARY]
   const enemyTypes: UnitType[] = [] // To be defined based on game needs
 
   if (adventurerTypes.includes(typeUnit)) {

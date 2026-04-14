@@ -277,16 +277,16 @@ export interface ISkill {
   type: SkillType
   target: SkillTarget
   description: string
-  // Condition de déclenchement pour TRIGGERED
+  // Trigger condition for TRIGGERED skills
   triggerCondition?: string
-  // Effets
+  // Effects
   damageMultiplier?: number
   healAmount?: number
   statBonus?: Partial<IAdventurerStats> | Partial<IMilitaryStats> | Partial<ICitizenStats>
   productionBonus?: number
-  duration?: number           // nombre de tours pour les effets temporaires
-  cooldown?: number           // tours avant de pouvoir réutiliser
-  // Rareté minimale pour avoir cette compétence
+  duration?: number           // number of turns for temporary effects
+  cooldown?: number           // turns before skill can be reused
+  // Minimum rarity required to have this skill
   minRarity: UnitRarity
 }
 
