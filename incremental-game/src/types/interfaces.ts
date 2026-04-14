@@ -122,9 +122,13 @@ export interface IBuilding {
   unlockedAtTier: SettlementTier
   unitCount: number
   maxUnitCount: number
-  productionRate: number    // resources generated per second
-  productionType: ResourceType
+  productions: IBuildingProduction[]
   upgradeCost: IResourceCost[]
+}
+
+export interface IBuildingProduction {
+  resourceType: ResourceType
+  baseRate: number        // production rate at level 1
 }
 
 // ─── RESOURCE COST ───────────────────────────────────────────────────────────
