@@ -30,11 +30,11 @@ export const TIER_MAX_POPULATION: Record<SettlementTier, number> = {
 // Base costs per resource at tier 1 — scaled by calculateTierCost()
 // HAMLET has no unlock cost — it's the starting tier
 export const TIER_BASE_COSTS: Record<ResourceType, number> = {
-  [ResourceType.GOLD]:        50,
-  [ResourceType.FOOD]:        30,
-  [ResourceType.WOOD]:        40,
-  [ResourceType.STONE]:       20,
-  [ResourceType.METAL]:       10,
+  [ResourceType.GOLD]:        50000,
+  [ResourceType.FOOD]:        30000,
+  [ResourceType.WOOD]:        40000,
+  [ResourceType.STONE]:       20000,
+  [ResourceType.METAL]:       10000,
   // Not used for tier unlock
   [ResourceType.POPULATION]:  0,
   [ResourceType.MANDATE]:     0,
