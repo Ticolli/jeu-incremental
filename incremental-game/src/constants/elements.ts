@@ -60,15 +60,14 @@ export const ELEMENT_MODIFIERS: Record<ElementType, Record<ElementType, number>>
 // ─── DAMAGE TYPE MODIFIERS ───────────────────────────────────────────────────
 // PHYSICAL → strong vs MAGICAL (interruption)
 // MAGICAL → strong vs HOLY (corruption)
-// HOLY → strong vs PHYSICAL (divine protection)
 export const DAMAGE_TYPE_MODIFIERS: Record<DamageType, Record<DamageType, number>> = {
   [DamageType.PHYSICAL]: {
     [DamageType.PHYSICAL]: 1,     // neutral vs itself
     [DamageType.MAGICAL]:  1.5,   // strong — physical interrupts magic
   },
   [DamageType.MAGICAL]: {
-    [DamageType.PHYSICAL]: 0.75,  // weak — physical interrupts magic
-    [DamageType.MAGICAL]:  1,     // neutral vs itself
+    [DamageType.PHYSICAL]: 2,  // weak — physical interrupts magic
+    [DamageType.MAGICAL]:  2,     // neutral vs itself
   },
 }
 
