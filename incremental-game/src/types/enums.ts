@@ -2,14 +2,14 @@
 
 // ─── SETTLEMENT ──────────────────────────────────────────────────────────────
 export enum SettlementTier {
-  VILLAGE = 1,
-  TOWN = 2,
-  CITY = 3,
-  CAPITAL = 4,
-  CITY_STATE = 5,
+  HAMLET = 1,
+  VILLAGE = 2,
+  TOWN = 3,
+  CITY = 4,
+  CAPITAL = 5,
   KINGDOM = 6,
-  CONTINENT = 7,
-  EMPIRE = 8,
+  EMPIRE = 7,
+  LEGENDARY_EMPIRE = 8,
 }
 
 // ─── FACTIONS ────────────────────────────────────────────────────────────────
