@@ -8,6 +8,7 @@ import {
   UnitType,
   MissionType,
   MissionStatus,
+  DamageType,
   ElementType,
   BuildingType,
   GameEventType,
@@ -29,6 +30,7 @@ export interface IAdventurerStats {
   magic: number
   agility: number
   luck: number
+  damageType: DamageType
   elementType: ElementType
   teamwork: number          // group bonus, penalty if solo
   soloBonusRate: number     // % stat bonus if sent alone
@@ -39,6 +41,7 @@ export interface IMilitaryStats {
   health: number
   maxHealth: number
   attackPower: number
+  damageType: DamageType
   attackType: ElementType
   armor: number
   range: AttackRange
@@ -60,6 +63,7 @@ export interface IEnemyStats {
   maxHealth: number
   attackPower: number
   defense: number
+  damageType: DamageType
   elementType: ElementType
 }
 
@@ -266,6 +270,7 @@ export interface IBattleAction {
   actorId: string
   targetId: string
   damage?: number
+  damageType?: DamageType
   elementType?: ElementType
 }
 

@@ -99,12 +99,19 @@ export enum MissionStatus {
 }
 
 // ─── ELEMENTS (combat system) ─────────────────────────────────────────────────
-export enum ElementType {
+export enum DamageType {
   PHYSICAL = "PHYSICAL",
   MAGICAL = "MAGICAL",
   HOLY = "HOLY",
+}
+
+export enum ElementType {
   FIRE = "FIRE",
+  WATER = "WATER",
   NATURE = "NATURE",
+  LIGHT = "LIGHT",
+  DARK = "DARK",
+  NONE = "NONE",
 }
 
 // ─── MILITARY RANGE ───────────────────────────────────────────────────────────

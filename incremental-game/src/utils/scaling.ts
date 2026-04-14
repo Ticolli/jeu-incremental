@@ -1,8 +1,10 @@
 import { UnitType, UnitRarity } from '../types/enums'
-import { IAdventurerStats, IMilitaryStats, ICitizenStats, IEnemyStats, IAdventurerGroup } from '../types/interfaces'
+import { IAdventurerStats, IMilitaryStats, ICitizenStats, IEnemyStats, IAdventurerGroup, IBuilding } from '../types/interfaces'
 
 // ─── Tier Cost ────────────────────────────────────────────────────────────────────
-export function calculateTierCost(tier: number): number {
+export function calculateTierCost(
+    tier: number
+): number {
   // Base cost for tier 1
   const baseCost = 100
   // Multiplier for subsequent tiers
@@ -12,7 +14,11 @@ export function calculateTierCost(tier: number): number {
 }
 
 // ─── Unit Stats ────────────────────────────────────────────────────────────────────
-export function calculateUnitStats(level: number, rarity: UnitRarity, typeUnit: UnitType): IAdventurerStats | IMilitaryStats | ICitizenStats | IEnemyStats {
+export function calculateUnitStats(
+    level: number, 
+    rarity: UnitRarity, 
+    typeUnit: UnitType
+): IAdventurerStats | IMilitaryStats | ICitizenStats | IEnemyStats {
   // Base coefficients for stats based on rarity
   const rarityCoefficients: { [key: string]: number } = {
     F: 0.5,
@@ -102,7 +108,11 @@ export function calculateUnitStats(level: number, rarity: UnitRarity, typeUnit: 
 }
 
 // ─── Group Affinity ────────────────────────────────────────────────────────────────────
-export function calculateGroupAffinity(group: IAdventurerGroup, unitStatsMap: Record<string, IAdventurerStats>): number {
+export function calculateGroupAffinity(
+    group: IAdventurerGroup, 
+    unitStatsMap: Record<string, 
+    IAdventurerStats>
+): number {
   let affinity = 0
   let totalTeamwork = 0
   // Affinity increases by 5% per completed mission
@@ -124,14 +134,46 @@ export function calculateGroupAffinity(group: IAdventurerGroup, unitStatsMap: Re
   return Math.min(affinity, 100)
 }
 
-export function calculateAffinityOnMemberChange(group: IAdventurerGroup, unitStatsMap: Record<string, IAdventurerStats>, unitId: string, isLeaving: boolean): number {
+// ─── Affinity Change on Member Join/Leave ────────────────────────────────────────────────────────────────────
+export function calculateAffinityOnMemberChange(
+  group: IAdventurerGroup, 
+  unitStatsMap: Record<string, IAdventurerStats>, 
+  unitId: string, 
+  isLeaving: boolean
+): number {
+  // Create a copy to avoid mutating the original object
   const updatedGroup = { ...group }
+
   if (isLeaving) {
+    // Remove the leaving member from the group
     updatedGroup.unitIds = updatedGroup.unitIds.filter(id => id !== unitId)
-    updatedGroup.affinityBonus = 0 // reset bonus, will be recalculated in calculateGroupAffinity
-    updatedGroup.affinity = calculateGroupAffinity(updatedGroup, unitStatsMap) // recalculate affinity without the leaving member
+    // Apply 20% affinity penalty when a member leaves
+    updatedGroup.affinity = group.affinity * 0.8
+    // Reset bonus — will be recalculated in calculateGroupAffinity
+    updatedGroup.affinityBonus = 0
   } else {
+    // Add the new member to the group
     updatedGroup.unitIds.push(unitId)
+    // Apply 15% affinity penalty when a new member joins
+    updatedGroup.affinity = group.affinity * 0.85
   }
+
+  // Recalculate affinity based on updated group composition
   return calculateGroupAffinity(updatedGroup, unitStatsMap)
+}
+
+
+// ─── Building Production ────────────────────────────────────────────────────────────────────
+export function calculateBuildingProduction(
+  building: IBuilding,
+  talentBonus: number = 1
+): number {
+  // Base production per unit
+  const baseProductionPerUnit = 10
+  // Level multiplier — each level increases production by 50%
+  const levelMultiplier = Math.pow(1.5, building.level - 1)
+  // Calculate total production
+  const productionRate = building.unitCount * baseProductionPerUnit * levelMultiplier * talentBonus
+
+  return Math.round(productionRate)
 }
