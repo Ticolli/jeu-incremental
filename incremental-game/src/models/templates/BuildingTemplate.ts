@@ -36,7 +36,7 @@ export const BUILDING_TEMPLATES: Record<BuildingType, IBuildingTemplate> = {
       { type: ResourceType.WOOD, amount: 500 },
       { type: ResourceType.GOLD, amount: 200 },
     ],
-    upgradeCostFactor: 1.8,
+    upgradeCostFactor: 1.35,
   },
 
   [BuildingType.FORGE]: {
@@ -55,7 +55,7 @@ export const BUILDING_TEMPLATES: Record<BuildingType, IBuildingTemplate> = {
       { type: ResourceType.STONE, amount: 600 },
       { type: ResourceType.GOLD,  amount: 400 },
     ],
-    upgradeCostFactor: 2,
+    upgradeCostFactor: 1.35,
   },
 
   [BuildingType.MARKET]: {
@@ -75,7 +75,7 @@ export const BUILDING_TEMPLATES: Record<BuildingType, IBuildingTemplate> = {
       { type: ResourceType.STONE, amount: 800 },
       { type: ResourceType.GOLD,  amount: 600 },
     ],
-    upgradeCostFactor: 2,
+    upgradeCostFactor: 1.35,
   },
 
   [BuildingType.THEATER]: {
@@ -95,7 +95,7 @@ export const BUILDING_TEMPLATES: Record<BuildingType, IBuildingTemplate> = {
       { type: ResourceType.STONE, amount: 1200 },
       { type: ResourceType.GOLD,  amount: 1000 },
     ],
-    upgradeCostFactor: 2.2,
+    upgradeCostFactor: 1.35,
   },
 
   [BuildingType.TAVERN]: {
@@ -115,7 +115,7 @@ export const BUILDING_TEMPLATES: Record<BuildingType, IBuildingTemplate> = {
       { type: ResourceType.STONE, amount: 400 },
       { type: ResourceType.GOLD,  amount: 300 },
     ],
-    upgradeCostFactor: 1.8,
+    upgradeCostFactor: 1.35,
   },
 
   [BuildingType.APOTHECARY]: {
@@ -134,7 +134,7 @@ export const BUILDING_TEMPLATES: Record<BuildingType, IBuildingTemplate> = {
       { type: ResourceType.STONE, amount: 800 },
       { type: ResourceType.GOLD,  amount: 700 },
     ],
-    upgradeCostFactor: 2,
+    upgradeCostFactor: 1.35,
   },
 
   // ─── ADVENTURERS FACTION ───────────────────────────────────────────────────
@@ -156,7 +156,7 @@ export const BUILDING_TEMPLATES: Record<BuildingType, IBuildingTemplate> = {
       { type: ResourceType.STONE, amount: 400 },
       { type: ResourceType.GOLD,  amount: 500 },
     ],
-    upgradeCostFactor: 1.9,
+    upgradeCostFactor: 1.35,
   },
 
   // ─── MILITARY FACTION ──────────────────────────────────────────────────────
@@ -177,7 +177,7 @@ export const BUILDING_TEMPLATES: Record<BuildingType, IBuildingTemplate> = {
       { type: ResourceType.STONE, amount: 500 },
       { type: ResourceType.GOLD,  amount: 400 },
     ],
-    upgradeCostFactor: 1.9,
+    upgradeCostFactor: 1.35,
   },
 
   [BuildingType.ARCHERY_RANGE]: {
@@ -197,7 +197,7 @@ export const BUILDING_TEMPLATES: Record<BuildingType, IBuildingTemplate> = {
       { type: ResourceType.STONE, amount: 600 },
       { type: ResourceType.GOLD,  amount: 500 },
     ],
-    upgradeCostFactor: 2,
+    upgradeCostFactor: 1.35,
   },
 
   [BuildingType.ARMORY]: {
@@ -218,7 +218,7 @@ export const BUILDING_TEMPLATES: Record<BuildingType, IBuildingTemplate> = {
       { type: ResourceType.METAL, amount: 500 },
       { type: ResourceType.GOLD,  amount: 800 },
     ],
-    upgradeCostFactor: 2.2,
+    upgradeCostFactor: 1.35,
   },
 
   // ─── GENERAL ───────────────────────────────────────────────────────────────
@@ -236,7 +236,7 @@ export const BUILDING_TEMPLATES: Record<BuildingType, IBuildingTemplate> = {
       { resourceType: ResourceType.INFLUENCE, baseRate: 3 },
     ],
     baseCost: [],   // starting building, no cost
-    upgradeCostFactor: 2.5,
+    upgradeCostFactor: 1.35,
   },
 
   [BuildingType.CASTLE]: {
@@ -256,6 +256,6 @@ export const BUILDING_TEMPLATES: Record<BuildingType, IBuildingTemplate> = {
       { type: ResourceType.METAL, amount: 3000 },
       { type: ResourceType.GOLD,  amount: 4000 },
     ],
-    upgradeCostFactor: 2.5,
+    upgradeCostFactor: 1.35,
   },
 }
