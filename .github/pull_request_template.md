@@ -19,6 +19,7 @@
 
 - [ ] Testé dans le navigateur
 - [ ] npx tsc --noEmit passe sans erreur
+- [ ] Vitest — tous les tests passent (npm run test)
 
 ## Notes
 

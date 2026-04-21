@@ -1,4 +1,4 @@
-import { UnitType, UnitRarity } from '../types/enums'
+import { UnitType, UnitRarity, MissionDifficulty } from '../types/enums'
 import { IAdventurerStats, IMilitaryStats, ICitizenStats, IEnemyStats, IAdventurerGroup, IBuilding } from '../types/interfaces'
 
 // ─── Tier Cost ────────────────────────────────────────────────────────────────────
@@ -107,6 +107,23 @@ export function calculateUnitStats(
   }
 }
 
+function getDifficultyMultiplier(difficulty: MissionDifficulty): number {
+  switch (difficulty) {
+    case MissionDifficulty.EASY:
+      return 0.75
+    case MissionDifficulty.NORMAL:
+      return 1
+    case MissionDifficulty.HARD:
+      return 1.5
+    case MissionDifficulty.ELITE:
+      return 2.25
+    case MissionDifficulty.LEGENDARY:
+      return 3.5
+    default:
+      throw new Error(`Unknown mission difficulty: ${difficulty}`)
+  }
+}
+
 // ─── Group Affinity ────────────────────────────────────────────────────────────────────
 export function calculateGroupAffinity(
     group: IAdventurerGroup, 
@@ -176,4 +193,24 @@ export function calculateBuildingProduction(
   const productionRate = building.unitCount * baseProductionPerUnit * levelMultiplier * talentBonus
 
   return Math.round(productionRate)
+}
+
+export function calculateEnemyStats(
+  baseStats: IEnemyStats,
+  level: number,
+  difficulty: MissionDifficulty
+): IEnemyStats {
+  const diffMultiplier = getDifficultyMultiplier(difficulty)
+  const levelMultiplier = 1 + (level - 1) * 0.1
+
+  // Calculate maxHealth once and reuse it for health
+  const maxHealth = Math.round(baseStats.maxHealth * diffMultiplier * levelMultiplier)
+
+  return {
+    maxHealth,
+    health: maxHealth,              // starts with full health
+    attackPower: Math.round(baseStats.attackPower * diffMultiplier * levelMultiplier),
+    defense: Math.round(baseStats.defense * diffMultiplier * levelMultiplier),
+    damageType: baseStats.damageType,
+  }
 }
