@@ -83,6 +83,27 @@ export enum UnitType {
   APOTHECARY = "APOTHECARY",
 }
 
+// ─── ENEMY TYPES ─────────────────────────────────────────────────────────────
+export enum EnemyType {
+  // Dungeon — Haunted Manor
+  GHOST = "GHOST",
+  PHANTOM_KNIGHT = "PHANTOM_KNIGHT",
+  BANSHEE = "BANSHEE",
+  // Dungeon — Goblin Cave
+  GOBLIN = "GOBLIN",
+  GOBLIN_SHAMAN = "GOBLIN_SHAMAN",
+  GOBLIN_CHIEF = "GOBLIN_CHIEF",
+  // Dungeon — Dark Forest
+  GIANT_SPIDER = "GIANT_SPIDER",
+  TROLL = "TROLL",
+  // Dungeon — Dark Tower
+  DARK_MAGE = "DARK_MAGE",
+  SKELETON_WARRIOR = "SKELETON_WARRIOR",
+  // Boss
+  DRAGON = "DRAGON",
+  LICH = "LICH",
+}
+
 // ─── MISSIONS ────────────────────────────────────────────────────────────────
 export enum MissionType {
   DUNGEON = "DUNGEON",
@@ -96,6 +117,15 @@ export enum MissionStatus {
   IN_PROGRESS = "IN_PROGRESS",
   COMPLETED = "COMPLETED",
   FAILED = "FAILED",
+}
+
+// ─── MISSION DIFFICULTY ───────────────────────────────────────────────────
+export enum MissionDifficulty {
+  EASY = "EASY",
+  NORMAL = "NORMAL",
+  HARD = "HARD",
+  ELITE = "ELITE",
+  LEGENDARY = "LEGENDARY",
 }
 
 // ─── SKILLS ─────────────────────────────────────────────────────────────────
