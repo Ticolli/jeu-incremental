@@ -254,8 +254,8 @@ export interface IEnemyTemplate {
   id: string
   name: string
   elementType: ElementType
-  weaknesses: ElementType[]
-  resistances: ElementType[]
+  naturalWeakness: ElementType[]
+  naturalResistance: ElementType[]
   baseStats: IEnemyStats           // stats at level 1, scaled afterwards
 }
 
