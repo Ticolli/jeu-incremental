@@ -9,7 +9,7 @@ import {
 import { 
   IAdventurerGroup,
   IAdventurerStats,
-  IEnemyStats 
+  IBuilding,
 } from '../types/interfaces'
 
 import { 
@@ -156,5 +156,33 @@ describe('calculateAffinityOnMemberChange', () => {
     }
     const expectedAffinity = 18 // ((10 + 20) / 2) * 1.20 = 18
     expect(calculateAffinityOnMemberChange(group, unitStatsMap, 'unit3', true)).toBe(expectedAffinity)
+  })
+})
+
+describe('calculateBuildingProduction', () => {
+  // Helper — only unitCount and level matter for this function
+  const createTestBuilding = (unitCount: number, level: number) => ({
+    unitCount,
+    level,
+  } as unknown as IBuilding)
+
+  it('should calculate production correctly at level 3 with talent bonus', () => {
+    const building = createTestBuilding(5, 3)
+    const talentBonus = 1.2
+    const expected = Math.round(5 * 10 * Math.pow(1.5, 2) * 1.2)
+    expect(calculateBuildingProduction(building, talentBonus)).toBe(expected)
+  })
+
+  it('should calculate production correctly at level 2 without talent bonus', () => {
+    const building = createTestBuilding(3, 2)
+    const expected = Math.round(3 * 10 * Math.pow(1.5, 1))
+    expect(calculateBuildingProduction(building)).toBe(expected)
+  })
+
+  it('should calculate production correctly at level 1 with talent bonus', () => {
+    const building = createTestBuilding(3, 1)
+    const talentBonus = 1.5
+    const expected = Math.round(3 * 10 * Math.pow(1.5, 0) * talentBonus)
+    expect(calculateBuildingProduction(building, talentBonus)).toBe(expected)
   })
 })
