@@ -207,7 +207,7 @@ export class EnemyFactory {
       case ElementType.DARK:
         return [ElementType.LIGHT]
       default:
-        return []
+        throw new Error(`Unknown element type: ${element}`)
     }
   }
 
@@ -224,7 +224,7 @@ export class EnemyFactory {
       case ElementType.DARK:
         return [ElementType.LIGHT]
       default:
-        return []
+        throw new Error(`Unknown element type: ${element}`)
     }
   }
 }
