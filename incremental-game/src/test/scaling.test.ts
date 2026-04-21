@@ -6,6 +6,16 @@ import {
   calculateBuildingProduction,
 } from '../utils/scaling'
 
+import { 
+  IEnemyStats 
+} from '../types/interfaces'
+
+import { 
+  MissionDifficulty,
+  DamageType,
+} from '../types/enums'
+
+
 // ─── Tier Cost ────────────────────────────────────────────────────────────────────
 describe('scaling', () => {
   it('should return correct cost for tier 1', () => {
@@ -31,5 +41,44 @@ describe('scaling', () => {
   })
   it('should return correct cost for tier 8', () => {
     expect(calculateTierCost(8)).toBe(218700) // 100 * (2 + 1)^(8 - 1) = 100 * 3^7 = 218700
+  })
+})
+
+// ─── Enemy Stats ────────────────────────────────────────────────────────────────────
+describe('calculateEnemyStats', () => {
+  it('should calculate enemy stats correctly for EASY difficulty', () => {
+    const baseStats = { maxHealth: 100, health: 100, attackPower: 20, defense: 10, damageType: DamageType.PHYSICAL }
+    const level = 1
+    const difficulty = MissionDifficulty.EASY
+    const expectedStats = { maxHealth: 75, health: 75, attackPower: 15, defense: 8, damageType: DamageType.PHYSICAL }
+    expect(calculateEnemyStats(baseStats, level, difficulty)).toEqual(expectedStats)
+  })
+  it('should calculate enemy stats correctly for NORMAL difficulty', () => {
+    const baseStats = { maxHealth: 100, health: 100, attackPower: 20, defense: 10, damageType: DamageType.PHYSICAL }
+    const level = 1
+    const difficulty = MissionDifficulty.NORMAL
+    const expectedStats = { maxHealth: 100, health: 100, attackPower: 20, defense: 10, damageType: DamageType.PHYSICAL }
+    expect(calculateEnemyStats(baseStats, level, difficulty)).toEqual(expectedStats)
+  })
+  it('should calculate enemy stats correctly for HARD difficulty', () => {
+    const baseStats = { maxHealth: 100, health: 100, attackPower: 20, defense: 10, damageType: DamageType.PHYSICAL }
+    const level = 1
+    const difficulty = MissionDifficulty.HARD
+    const expectedStats = { maxHealth: 150, health: 150, attackPower: 30, defense: 15, damageType: DamageType.PHYSICAL }
+    expect(calculateEnemyStats(baseStats, level, difficulty)).toEqual(expectedStats)
+  })
+  it('should calculate enemy stats correctly for ELITE difficulty', () => {
+    const baseStats = { maxHealth: 100, health: 100, attackPower: 20, defense: 10, damageType: DamageType.PHYSICAL }
+    const level = 1
+    const difficulty = MissionDifficulty.ELITE
+    const expectedStats = { maxHealth: 225, health: 225, attackPower: 45, defense: 23, damageType: DamageType.PHYSICAL }
+    expect(calculateEnemyStats(baseStats, level, difficulty)).toEqual(expectedStats)
+  })
+  it('should calculate enemy stats correctly for LEGENDARY difficulty', () => {
+    const baseStats = { maxHealth: 100, health: 100, attackPower: 20, defense: 10, damageType: DamageType.PHYSICAL }
+    const level = 1
+    const difficulty = MissionDifficulty.LEGENDARY
+    const expectedStats = { maxHealth: 350, health: 350, attackPower: 70, defense: 35, damageType: DamageType.PHYSICAL }
+    expect(calculateEnemyStats(baseStats, level, difficulty)).toEqual(expectedStats)
   })
 })
