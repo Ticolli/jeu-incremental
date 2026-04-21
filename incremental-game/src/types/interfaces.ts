@@ -8,6 +8,7 @@ import {
   UnitType,
   MissionType,
   MissionStatus,
+  MissionDifficulty,
   DamageType,
   ElementType,
   BuildingType,
@@ -66,7 +67,6 @@ export interface IEnemyStats {
   attackPower: number
   defense: number
   damageType: DamageType
-  elementType: ElementType
 }
 
 // ─── RESOURCE ────────────────────────────────────────────────────────────────
@@ -155,6 +155,7 @@ export interface IMission {
   threatType?: ThreatType           // linked threat if obligatory mission
   // TODO: BattleViewer - Enable when battle viewer is implemented
   dungeonTemplateId?: string
+  difficulty: MissionDifficulty
 }
 
 // ─── FACTION ─────────────────────────────────────────────────────────────────
