@@ -121,3 +121,40 @@ describe('calculateGroupAffinity', () => {
     expect(calculateGroupAffinity(group, unitStatsMap)).toBe(expectedAffinity)
   })
 })
+
+describe('calculateAffinityOnMemberChange', () => {
+  it('should calculate affinity change when a member joins', () => {
+    const group: IAdventurerGroup = {
+      id: 'group1',
+      name: 'Test Group',
+      unitIds: ['unit1', 'unit2'],
+      affinity: 50,
+      affinityBonus: 0,
+      missionsCompleted: 4, // 20% bonus
+    }
+    const unitStatsMap = {
+      'unit1': { teamwork: 10 } as IAdventurerStats,
+      'unit2': { teamwork: 20 } as IAdventurerStats,
+      'unit3': { teamwork: 30 } as IAdventurerStats,
+    }
+    const expectedAffinity = 24 // ((10 + 20 + 30) / 3) * 1.20 = 24
+    expect(calculateAffinityOnMemberChange(group, unitStatsMap, 'unit3', false)).toBe(expectedAffinity)
+  })
+  it('should calculate affinity change when a member leaves', () => {
+    const group: IAdventurerGroup = {
+      id: 'group1',
+      name: 'Test Group',
+      unitIds: ['unit1', 'unit2', 'unit3'],
+      affinity: 80,
+      affinityBonus: 0,
+      missionsCompleted: 4, // 20% bonus
+    }
+    const unitStatsMap = {
+      'unit1': { teamwork: 10 } as IAdventurerStats,
+      'unit2': { teamwork: 20 } as IAdventurerStats,
+      'unit3': { teamwork: 30 } as IAdventurerStats,
+    }
+    const expectedAffinity = 18 // ((10 + 20) / 2) * 1.20 = 18
+    expect(calculateAffinityOnMemberChange(group, unitStatsMap, 'unit3', true)).toBe(expectedAffinity)
+  })
+})
