@@ -7,6 +7,8 @@ import {
 } from '../utils/scaling'
 
 import { 
+  IAdventurerGroup,
+  IAdventurerStats,
   IEnemyStats 
 } from '../types/interfaces'
 
@@ -80,5 +82,42 @@ describe('calculateEnemyStats', () => {
     const difficulty = MissionDifficulty.LEGENDARY
     const expectedStats = { maxHealth: 350, health: 350, attackPower: 70, defense: 35, damageType: DamageType.PHYSICAL }
     expect(calculateEnemyStats(baseStats, level, difficulty)).toEqual(expectedStats)
+  })
+})
+
+describe('calculateGroupAffinity', () => {
+  it('should calculate group affinity correctly', () => {
+    const group: IAdventurerGroup = {
+      id: 'group1',
+      name: 'Test Group',
+      unitIds: ['unit1', 'unit2', 'unit3'],
+      affinity: 0,
+      affinityBonus: 0,
+      missionsCompleted: 4, // 20% bonus
+    }
+    const unitStatsMap = {
+      'unit1': { teamwork: 10 } as IAdventurerStats,
+      'unit2': { teamwork: 20 } as IAdventurerStats,
+      'unit3': { teamwork: 30 } as IAdventurerStats,
+    }
+    const expectedAffinity = 24  // ((10 + 20 + 30) / 3) * 1.20 = 24 
+    expect(calculateGroupAffinity(group, unitStatsMap)).toBe(expectedAffinity)
+  })
+  it('should cap group affinity at 100', () => {
+    const group: IAdventurerGroup = {
+      id: 'group1',
+      name: 'Test Group',
+      unitIds: ['unit1', 'unit2', 'unit3'],
+      affinity: 0,
+      affinityBonus: 0,
+      missionsCompleted: 10, // 50% bonus
+    }
+    const unitStatsMap = {
+      'unit1': { teamwork: 100 } as IAdventurerStats,
+      'unit2': { teamwork: 100 } as IAdventurerStats,
+      'unit3': { teamwork: 100 } as IAdventurerStats,
+    }
+    const expectedAffinity = 100 // ((100 + 100 + 100) / 3) * 1.50 = 150, capped at 100
+    expect(calculateGroupAffinity(group, unitStatsMap)).toBe(expectedAffinity)
   })
 })
