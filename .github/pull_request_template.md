@@ -10,6 +10,7 @@
 - [ ] chore — config, structure
 - [ ] refactor — refactorisation
 - [ ] style — mise en forme
+- [ ] test — tests unitaires
 
 ## Fonctionnalité concernée
 
