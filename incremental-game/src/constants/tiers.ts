@@ -1,4 +1,3 @@
-// constants/tiers.ts
 import { SettlementTier, ResourceType } from "../types/enums"
 import type { IResourceCost } from "../types/interfaces"
 
